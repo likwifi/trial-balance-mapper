@@ -53,3 +53,20 @@ const formatter = new Intl.NumberFormat('en-GB', {
 export function formatCents(cents: Cents): string {
   return formatter.format(cents / 100)
 }
+
+/**
+ * Decides the format from all amounts together. With at most two decimals, a
+ * cell either fits one format only or means the same in both.
+ */
+export function detectNumberFormat(cells: Cell[]): NumberFormat {
+  let comma = 0
+  let point = 0
+  for (const cell of cells) {
+    if (typeof cell !== 'string') continue
+    const fitsComma = parseAmount(cell, 'comma') !== null
+    const fitsPoint = parseAmount(cell, 'point') !== null
+    if (fitsComma && !fitsPoint) comma++
+    if (fitsPoint && !fitsComma) point++
+  }
+  return point > comma ? 'point' : 'comma'
+}

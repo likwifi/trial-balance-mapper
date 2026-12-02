@@ -88,6 +88,11 @@ test('lines with a balance on the unusual side are pointed out', () => {
   expect(result.unusual).toEqual(['cash'])
 })
 
+test('a loss brought forward is not unusual', () => {
+  const result = buildStatements(hgb, [account('1', 900)], { '1': 'broughtForward' })
+  expect(result.unusual).toEqual([])
+})
+
 describe.each(templates)('for any assignment in $name', (template) => {
   test('the difference equals trial balance difference minus unassigned accounts', () => {
     const lines = allLines(template)

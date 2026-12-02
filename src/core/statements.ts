@@ -50,7 +50,7 @@ export function buildStatements(
     const own = members.get(id) ?? []
     const balance = sum(own.map((account) => account.balance))
     lines[id] = { amount: assetLines.has(id) ? balance : negate(balance), accounts: own }
-    if (side === 'debit' ? balance < 0 : balance > 0) unusual.push(id)
+    if ((side === 'debit' && balance < 0) || (side === 'credit' && balance > 0)) unusual.push(id)
   }
   const amountOf = (id: string) => lines[id]?.amount ?? 0
 

@@ -15,3 +15,7 @@ describe.each(templates)('$name', (template) => {
     expect(template.income.at(-1)?.kind).toBe('total')
   })
 })
+
+test('offers a German and an international layout', () => {
+  expect(templates.map((template) => template.id)).toEqual(['hgb', 'general'])
+})

@@ -2,7 +2,7 @@ export interface Line {
   id: string
   label: string
   /** The side on which this line normally has its balance. */
-  side: 'debit' | 'credit'
+  side: 'debit' | 'credit' | 'either'
 }
 
 export interface Group {

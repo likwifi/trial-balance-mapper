@@ -40,7 +40,7 @@ export const hgb: Template = {
       ['capital', 'I. Gezeichnetes Kapital'],
       ['capitalReserve', 'II. Kapitalrücklage'],
       ['revenueReserves', 'III. Gewinnrücklagen'],
-      ['broughtForward', 'IV. Gewinnvortrag/Verlustvortrag'],
+      ['broughtForward', 'IV. Gewinnvortrag/Verlustvortrag', 'either'],
     ]),
     fundingGroup('provisionsGroup', 'B. Rückstellungen', [['provisions', 'B. Rückstellungen']]),
     fundingGroup('liabilitiesGroup', 'C. Verbindlichkeiten', [
@@ -57,7 +57,7 @@ export const hgb: Template = {
   profitLabel: 'V. Jahresüberschuss/Jahresfehlbetrag',
   income: [
     income('revenue', '1. Umsatzerlöse'),
-    income('stockChange', '2. Bestandsveränderung'),
+    income('stockChange', '2. Bestandsveränderung', 'either'),
     income('ownWork', '3. Andere aktivierte Eigenleistungen'),
     income('otherIncome', '4. Sonstige betriebliche Erträge'),
     expense('materials', '5. Materialaufwand'),

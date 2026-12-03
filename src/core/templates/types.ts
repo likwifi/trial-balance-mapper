@@ -28,4 +28,16 @@ export interface Template {
   profitGroup: string
   profitLabel: string
   income: IncomeItem[]
+  /** Charts of accounts whose numbers say where an account belongs. */
+  charts: Chart[]
+  /** Used when the number says nothing. The first match wins. */
+  words: [pattern: RegExp, line: string][]
 }
+
+export interface Chart {
+  id: string
+  name: string
+  ranges: Range[]
+}
+
+export type Range = [from: number, to: number, line: string]

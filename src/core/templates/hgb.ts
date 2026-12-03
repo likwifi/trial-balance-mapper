@@ -1,4 +1,5 @@
 import { assetGroup, expense, fundingGroup, income, total } from './build'
+import { skr03, skr04 } from './charts'
 import type { Template } from './types'
 
 /**
@@ -73,5 +74,29 @@ export const hgb: Template = {
     total('afterTax', '15. Ergebnis nach Steuern'),
     expense('otherTaxes', '16. Sonstige Steuern'),
     total('profit', '17. Jahresüberschuss/Jahresfehlbetrag'),
+  ],
+  charts: [skr04, skr03],
+  words: [
+    [/rückstellung/i, 'provisions'],
+    [/abschreibung/i, 'depreciation'],
+    [/zinsertr|erträge.*zins/i, 'interestIncome'],
+    [/zins/i, 'interestExpense'],
+    [/vorsteuer/i, 'receivables'],
+    [/umsatzsteuer|lohnsteuer/i, 'liabilities'],
+    [/^erlöse|umsatzerlös/i, 'revenue'],
+    [/wareneingang|wareneinkauf|materialaufwand|fremdleistung/i, 'materials'],
+    [/^löhne|gehälter|soziale (abgaben|aufwendungen)/i, 'staff'],
+    [/^miete|versicherung|porto|telefon|bürobedarf|werbekosten|reisekosten/i, 'otherExpenses'],
+    [/körperschaftsteuer|gewerbesteuer/i, 'incomeTax'],
+    [/forderungen/i, 'receivables'],
+    [/verbindlichkeiten|darlehen/i, 'liabilities'],
+    [/stammkapital|gezeichnetes kapital/i, 'capital'],
+    [/kapitalrücklage/i, 'capitalReserve'],
+    [/gewinnrücklage/i, 'revenueReserves'],
+    [/gewinnvortrag|verlustvortrag/i, 'broughtForward'],
+    [/^kasse\b|^bank\b|bankguthaben/i, 'cash'],
+    [/software|lizenz/i, 'intangible'],
+    [/maschinen|ausstattung|fuhrpark|^pkw|grundstück|gebäude/i, 'tangible'],
+    [/^vorräte|warenbestand/i, 'inventories'],
   ],
 }

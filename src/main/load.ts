@@ -1,15 +1,13 @@
 import ExcelJS from 'exceljs'
 import Papa from 'papaparse'
 import type { Cell } from '../core/money'
+import { FileProblem } from './problem'
 
 export interface Sheet {
   name: string
   /** Every row of the file, blank ones included, so index + 1 is the row number. */
   rows: Cell[][]
 }
-
-/** An error whose message is meant for the user. */
-export class FileProblem extends Error {}
 
 export async function loadFile(name: string, bytes: Uint8Array): Promise<Sheet[]> {
   const extension = name.toLowerCase().split('.').pop()

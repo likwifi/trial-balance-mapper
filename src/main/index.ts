@@ -1,5 +1,6 @@
 import { join } from 'node:path'
 import { app, BrowserWindow } from 'electron'
+import { registerFiles } from './files'
 
 function createWindow(): void {
   const window = new BrowserWindow({
@@ -27,6 +28,7 @@ function createWindow(): void {
 }
 
 app.whenReady().then(() => {
+  registerFiles()
   createWindow()
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow()

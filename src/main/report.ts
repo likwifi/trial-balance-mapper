@@ -1,17 +1,8 @@
 import ExcelJS from 'exceljs'
+import type { ReportInput } from '../core/bridge'
 import type { Cents } from '../core/money'
-import { buildStatements, type Mapping, type Statements } from '../core/statements'
+import { buildStatements, type Statements } from '../core/statements'
 import { allLines, findTemplate, type Group, type Template } from '../core/templates'
-import type { Account, SkippedRow } from '../core/trialBalance'
-
-export interface ReportInput {
-  template: string
-  /** Name of the trial balance file. */
-  source: string
-  accounts: Account[]
-  mapping: Mapping
-  skipped: SkippedRow[]
-}
 
 const MONEY = '#,##0.00;[Red]-#,##0.00'
 const ACCOUNTS = 'Accounts'

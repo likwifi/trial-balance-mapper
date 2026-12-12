@@ -1,0 +1,282 @@
+:root {
+  color-scheme: light dark;
+  --back: light-dark(#e9eeec, #101614);
+  --panel: light-dark(#ffffff, #18201d);
+  --sunken: light-dark(#f4f7f5, #131a18);
+  --ink: light-dark(#15201c, #e6edea);
+  --muted: light-dark(#56655f, #9aaaa4);
+  --rule: light-dark(#d3dcd8, #2c3833);
+  --strong-rule: light-dark(#15201c, #b9c7c1);
+  --accent: light-dark(#0b6a4d, #58c79d);
+  --on-accent: light-dark(#ffffff, #06251a);
+  --accent-soft: light-dark(#dff0e9, #17362b);
+  --warn: light-dark(#8a4b00, #f0b060);
+  --warn-soft: light-dark(#fdf0dc, #3a2a12);
+  --bad: light-dark(#a8231b, #ff9d94);
+  --bad-soft: light-dark(#fbe7e5, #43201d);
+  font:
+    14px / 1.45 "Inter Variable",
+    system-ui,
+    sans-serif;
+  font-feature-settings: "tnum";
+  color: var(--ink);
+  background: var(--back);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  overflow: hidden;
+}
+
+h1 {
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: 15px;
+  font-weight: 650;
+}
+
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button,
+select,
+input:not([type="checkbox"]) {
+  min-height: 32px;
+  padding: 5px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--panel);
+}
+
+button:hover:not(:disabled),
+select:hover {
+  border-color: var(--muted);
+}
+
+button:disabled {
+  opacity: 0.45;
+}
+
+button.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+button.plain {
+  min-height: 24px;
+  padding: 2px 6px;
+  border-color: transparent;
+  background: none;
+  color: var(--accent);
+  font-weight: 550;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+input[type="checkbox"] {
+  accent-color: var(--accent);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.amount {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.notice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  background: var(--accent-soft);
+}
+
+.notice.error {
+  background: var(--bad-soft);
+  color: var(--bad);
+}
+
+.notice button {
+  margin-left: auto;
+  color: inherit;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Start */
+
+.start {
+  flex: 1;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  margin: 24px;
+  border: 2px dashed var(--rule);
+  border-radius: 12px;
+  text-align: center;
+}
+
+.start p {
+  max-width: 46ch;
+}
+
+.dropping .start {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* Import */
+
+.import {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 300px 1fr;
+}
+
+.import form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  overflow: auto;
+  background: var(--panel);
+  border-right: 1px solid var(--rule);
+}
+
+.import label {
+  display: grid;
+  gap: 4px;
+  font-weight: 550;
+}
+
+.import select {
+  width: 100%;
+  font-weight: 400;
+}
+
+.import .actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.preview {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.preview .summary {
+  padding: 16px 20px;
+}
+
+.preview .table {
+  flex: 1;
+  overflow: auto;
+  background: var(--panel);
+  border-top: 1px solid var(--rule);
+}
+
+.preview table {
+  border-collapse: collapse;
+  min-width: 100%;
+}
+
+.preview td,
+.preview th {
+  padding: 4px 12px;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.preview th {
+  color: var(--muted);
+  font-weight: 400;
+  text-align: right;
+}
+
+.preview tr.above td {
+  color: var(--muted);
+}
+
+.preview tr.header td {
+  font-weight: 650;
+  border-bottom-color: var(--strong-rule);
+}
+
+.preview tr.problem {
+  background: var(--bad-soft);
+}
+
+.preview tr.passed-over td {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.preview td.used {
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+}
+
+.preview td.amount {
+  text-align: right;
+}
+
+.problems {
+  color: var(--bad);
+}

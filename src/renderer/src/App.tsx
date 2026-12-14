@@ -2,6 +2,7 @@ import { type DragEvent, useState } from 'react'
 import { ImportScreen } from './components/ImportScreen'
 import { Notice } from './components/Notice'
 import { StartScreen } from './components/StartScreen'
+import { Workspace } from './components/Workspace'
 import { openTrialBalance } from './openFile'
 import { useSession } from './session'
 
@@ -31,7 +32,7 @@ export function App() {
       <Notice />
       {!file && <StartScreen />}
       {file && !trialBalance && <ImportScreen />}
-      {trialBalance && <p>{trialBalance.accounts.length} accounts</p>}
+      {trialBalance && <Workspace />}
     </div>
   )
 }

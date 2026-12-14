@@ -280,3 +280,221 @@ input[type="checkbox"] {
 .problems {
   color: var(--bad);
 }
+
+/* Workspace */
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--rule);
+}
+
+.toolbar h1 {
+  margin-right: auto;
+  overflow: hidden;
+  font-size: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.toolbar label {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.toolbar select {
+  color: var(--ink);
+}
+
+.workspace {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(320px, 380px) 1fr;
+}
+
+.accounts {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--sunken);
+  border-right: 1px solid var(--rule);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.filters input {
+  flex: 1 0 100%;
+}
+
+.filters button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+
+.accounts ul {
+  flex: 1;
+  overflow: auto;
+}
+
+.account {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 10px;
+  align-items: baseline;
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--rule);
+  content-visibility: auto;
+  contain-intrinsic-height: auto 36px;
+}
+
+.account .name,
+.members .name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.account small {
+  display: block;
+  color: var(--muted);
+}
+
+.number {
+  min-width: 5ch;
+  color: var(--muted);
+}
+
+.empty {
+  padding: 24px 16px;
+  text-align: center;
+}
+
+.accounts .empty {
+  flex: 100;
+}
+
+.statements {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+  padding: 16px;
+  overflow: auto;
+}
+
+.statements section {
+  min-width: 0;
+  padding: 14px 16px 18px;
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.statements h2 {
+  margin-bottom: 6px;
+}
+
+.statements h3 {
+  padding: 8px 6px 2px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 550;
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 3px 6px;
+}
+
+.row > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+.row.group,
+.row.strong,
+.row.total {
+  font-weight: 650;
+}
+
+.row.calculated {
+  padding-left: 20px;
+  color: var(--muted);
+}
+
+.row.line {
+  border-radius: 5px;
+}
+
+.row.line .label {
+  min-height: 0;
+  padding: 0 0 0 14px;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.row.line .label:disabled {
+  opacity: 1;
+}
+
+.row.line:not(.strong) .label:disabled,
+.row.line .label:disabled + .amount {
+  color: var(--muted);
+}
+
+.row.strong .label {
+  padding-left: 0;
+  font-weight: 650;
+}
+
+.count {
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 9px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 550;
+}
+
+/* Single rule above a sum, double rule below a final one, as on paper. */
+.row.total {
+  margin-top: 4px;
+}
+
+.row.total .amount {
+  min-width: 13ch;
+  padding-top: 2px;
+  border-top: 1px solid var(--strong-rule);
+}
+
+.row.total.final .amount {
+  border-bottom: 3px double var(--strong-rule);
+}
+
+.members {
+  margin: 2px 0 6px 20px;
+  padding-left: 10px;
+  border-left: 2px solid var(--rule);
+  font-size: 13px;
+}
+
+.members li {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  gap: 8px;
+  align-items: baseline;
+}

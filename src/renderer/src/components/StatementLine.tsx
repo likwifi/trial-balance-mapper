@@ -1,3 +1,4 @@
+import { useDroppable } from '@dnd-kit/core'
 import { useState } from 'react'
 import { formatCents } from '../../../core/money'
 import type { Statements } from '../../../core/statements'
@@ -16,10 +17,12 @@ export function StatementLine({ line, statements, strong = false }: Props) {
   const [open, setOpen] = useState(false)
   const { amount, accounts } = statements.lines[line.id] ?? { amount: 0, accounts: [] }
   const count = accounts.length
+  const { setNodeRef, isOver } = useDroppable({ id: line.id })
+  const className = ['row line', strong && 'strong', isOver && 'over'].filter(Boolean).join(' ')
 
   return (
     <>
-      <div className={strong ? 'row line strong' : 'row line'}>
+      <div ref={setNodeRef} className={className}>
         <button
           type="button"
           className="label"

@@ -342,6 +342,13 @@ input[type="checkbox"] {
   font-weight: 600;
 }
 
+.selection {
+  min-height: 34px;
+  padding: 4px 12px;
+  border-bottom: 1px solid var(--rule);
+  color: var(--muted);
+}
+
 .accounts ul {
   flex: 1;
   overflow: auto;
@@ -349,7 +356,7 @@ input[type="checkbox"] {
 
 .account {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto auto 1fr auto;
   gap: 10px;
   align-items: baseline;
   padding: 7px 12px;

@@ -14,6 +14,7 @@ interface Props {
 
 export function StatementLine({ line, statements, strong = false }: Props) {
   const assign = useSession((state) => state.assign)
+  const selected = useSession((state) => state.selected)
   const [open, setOpen] = useState(false)
   const { amount, accounts } = statements.lines[line.id] ?? { amount: 0, accounts: [] }
   const count = accounts.length
@@ -33,6 +34,16 @@ export function StatementLine({ line, statements, strong = false }: Props) {
           {line.label}
           {count > 0 && <span className="count">{count}</span>}
         </button>
+        {selected.length > 0 && (
+          <button
+            type="button"
+            className="plain"
+            aria-label={`Assign to ${line.label}`}
+            onClick={() => assign(selected, line.id)}
+          >
+            Assign
+          </button>
+        )}
         <span className="amount">{count > 0 ? formatCents(amount) : '–'}</span>
       </div>
       {open && count > 0 && (

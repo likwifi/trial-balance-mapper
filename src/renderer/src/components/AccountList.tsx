@@ -1,7 +1,9 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import type { Mapping } from '../../../core/statements'
 import { allLines, type Template } from '../../../core/templates'
 import type { Account } from '../../../core/trialBalance'
+import { toggle } from '../selection'
+import { useSession } from '../session'
 import { AccountRow } from './AccountRow'
 
 interface Props {
@@ -13,6 +15,9 @@ interface Props {
 export function AccountList({ accounts, template, mapping }: Props) {
   const [showAll, setShowAll] = useState(false)
   const [search, setSearch] = useState('')
+  const selected = useSession((state) => state.selected)
+  const select = useSession((state) => state.select)
+  const lastClicked = useRef<string | null>(null)
   const labels = useMemo(
     () => new Map(allLines(template).map((line) => [line.id, line.label])),
     [template],
@@ -23,6 +28,7 @@ export function AccountList({ accounts, template, mapping }: Props) {
   const shown = (showAll ? accounts : open).filter(({ number, name }) =>
     `${number} ${name}`.toLowerCase().includes(wanted),
   )
+  const shownIds = shown.map(({ id }) => id)
 
   return (
     <section className="accounts" aria-label="Accounts">
@@ -41,12 +47,31 @@ export function AccountList({ accounts, template, mapping }: Props) {
           onChange={({ target }) => setSearch(target.value)}
         />
       </div>
+      <div className="selection">
+        {selected.length === 0 ? (
+          <button type="button" className="plain" onClick={() => select(shownIds)}>
+            Select all shown
+          </button>
+        ) : (
+          <>
+            {selected.length} selected. Choose “Assign” on a line.
+            <button type="button" className="plain" onClick={() => select([])}>
+              Clear
+            </button>
+          </>
+        )}
+      </div>
       <ul>
         {shown.map((account) => (
           <AccountRow
             key={account.id}
             account={account}
             line={labels.get(mapping[account.id] ?? '')}
+            selected={selected.includes(account.id)}
+            onToggle={(id, range) => {
+              select(toggle(selected, id, shownIds, range ? lastClicked.current : null))
+              lastClicked.current = id
+            }}
           />
         ))}
       </ul>

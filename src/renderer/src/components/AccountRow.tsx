@@ -6,11 +6,13 @@ interface Props {
   account: Account
   /** Label of the statement line, if the account has one. */
   line: string | undefined
+  /** Shown while the account has no line. */
+  suggestion: { label: string; hint?: string; onAccept: () => void } | undefined
   selected: boolean
   onToggle: (id: string, range: boolean) => void
 }
 
-export function AccountRow({ account, line, selected, onToggle }: Props) {
+export function AccountRow({ account, line, suggestion, selected, onToggle }: Props) {
   // Dragging needs a pointer. The keyboard has its own way to assign accounts.
   const { setNodeRef, listeners, isDragging } = useDraggable({ id: account.id })
   return (
@@ -27,6 +29,19 @@ export function AccountRow({ account, line, selected, onToggle }: Props) {
       <span className="name">
         {account.name}
         {line && <small>{line}</small>}
+        {!line && suggestion && (
+          <small>
+            {suggestion.hint}
+            <button
+              type="button"
+              className="plain"
+              aria-label={`Assign ${account.number} ${account.name} to ${suggestion.label}`}
+              onClick={suggestion.onAccept}
+            >
+              {suggestion.label}?
+            </button>
+          </small>
+        )}
       </span>
       <span className="amount">{formatBalance(account.balance)}</span>
     </li>

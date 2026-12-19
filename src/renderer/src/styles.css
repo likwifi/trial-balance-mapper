@@ -533,3 +533,27 @@ input[type="checkbox"] {
   font-weight: 600;
   cursor: grabbing;
 }
+
+/* Suggestions */
+
+.suggestions {
+  display: flex;
+  gap: 6px;
+  padding: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.suggestions:empty {
+  display: none;
+}
+
+.suggestions select {
+  flex: 1;
+  min-width: 0;
+}
+
+.account small button.plain {
+  min-height: 0;
+  padding: 0;
+  text-align: left;
+}

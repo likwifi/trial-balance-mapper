@@ -7,10 +7,12 @@ import {
   useSensors,
 } from '@dnd-kit/core'
 import { useEffect, useMemo, useState } from 'react'
+import { describeChecks } from '../../../core/checks'
 import { buildStatements } from '../../../core/statements'
 import { findTemplate, templates } from '../../../core/templates'
 import { currentMapping, useSession } from '../session'
 import { AccountList } from './AccountList'
+import { ChecksBar } from './ChecksBar'
 import { StatementPanel } from './StatementPanel'
 
 export function Workspace() {
@@ -83,6 +85,7 @@ export function Workspace() {
           Redo
         </button>
       </header>
+      <ChecksBar checks={describeChecks(statements, trialBalance.skipped)} />
       <main className="workspace">
         <AccountList accounts={trialBalance.accounts} template={template} mapping={mapping} />
         <StatementPanel template={template} statements={statements} />

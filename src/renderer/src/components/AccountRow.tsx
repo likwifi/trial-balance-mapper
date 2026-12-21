@@ -1,6 +1,6 @@
 import { useDraggable } from '@dnd-kit/core'
+import { formatBalance } from '../../../core/formatBalance'
 import type { Account } from '../../../core/trialBalance'
-import { formatBalance } from '../format'
 
 interface Props {
   account: Account

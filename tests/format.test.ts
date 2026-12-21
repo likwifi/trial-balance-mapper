@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { formatBalance } from '../src/renderer/src/format'
+import { formatBalance } from '../src/core/formatBalance'
 
 test('balances name their side instead of using a sign', () => {
   expect(formatBalance(123456)).toBe('1,234.56 Dr')

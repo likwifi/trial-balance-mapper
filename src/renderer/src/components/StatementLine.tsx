@@ -1,9 +1,9 @@
 import { useDroppable } from '@dnd-kit/core'
 import { useState } from 'react'
+import { formatBalance } from '../../../core/formatBalance'
 import { formatCents } from '../../../core/money'
 import type { Statements } from '../../../core/statements'
 import type { Line } from '../../../core/templates'
-import { formatBalance } from '../format'
 import { useSession } from '../session'
 
 interface Props {
@@ -33,6 +33,11 @@ export function StatementLine({ line, statements, strong = false }: Props) {
         >
           {line.label}
           {count > 0 && <span className="count">{count}</span>}
+          {statements.unusual.includes(line.id) && (
+            <span className="unusual">
+              {line.side === 'debit' ? 'has a credit balance' : 'has a debit balance'}
+            </span>
+          )}
         </button>
         {selected.length > 0 && (
           <button

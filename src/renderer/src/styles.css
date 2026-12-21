@@ -557,3 +557,29 @@ input[type="checkbox"] {
   padding: 0;
   text-align: left;
 }
+
+/* Checks */
+
+.checks {
+  max-height: 120px;
+  padding: 8px 16px;
+  overflow: auto;
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+.checks strong {
+  font-weight: 650;
+}
+
+.checks.done {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.unusual {
+  margin-left: 8px;
+  color: var(--warn);
+  font-size: 12px;
+  font-weight: 550;
+}

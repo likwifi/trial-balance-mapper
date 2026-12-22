@@ -47,7 +47,7 @@ interface Session extends SessionData {
   undo(): void
   redo(): void
   applySaved(saved: SavedMapping): void
-  markSaved(): void
+  markSaved(template: string, mapping: Mapping): void
   tell(kind: 'info' | 'error', text: string): void
   dismissNotice(): void
 }
@@ -75,10 +75,10 @@ const NOTHING: Mapping = {}
 export const currentMapping = (state: SessionData): Mapping =>
   state.mappings[state.template] ?? NOTHING
 
-export const hasUnsavedWork = (state: SessionData): boolean => {
-  const mapping = currentMapping(state)
-  return Object.keys(mapping).length > 0 && mapping !== state.saved[state.template]
-}
+export const hasUnsavedWork = (state: SessionData): boolean =>
+  Object.entries(state.mappings).some(
+    ([template, mapping]) => Object.keys(mapping).length > 0 && mapping !== state.saved[template],
+  )
 
 export const useSession = create<Session>((set, get) => {
   /** Replaces the current mapping as one step that can be undone. */
@@ -193,7 +193,8 @@ export const useSession = create<Session>((set, get) => {
       )
     },
 
-    markSaved: () => set((state) => ({ saved: state.mappings })),
+    markSaved: (template, mapping) =>
+      set((state) => ({ saved: { ...state.saved, [template]: mapping } })),
     tell: (kind, text) => set({ notice: { kind, text } }),
     dismissNotice: () => set({ notice: null }),
   }

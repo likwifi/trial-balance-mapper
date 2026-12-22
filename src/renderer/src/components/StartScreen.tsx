@@ -1,4 +1,4 @@
-import { openTrialBalance } from '../openFile'
+import { openTrialBalance } from '../files'
 import { FileButton } from './FileButton'
 
 export function StartScreen() {

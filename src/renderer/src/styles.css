@@ -583,3 +583,14 @@ input[type="checkbox"] {
   font-size: 12px;
   font-weight: 550;
 }
+
+.toolbar button {
+  white-space: nowrap;
+}
+
+.divider {
+  align-self: stretch;
+  width: 1px;
+  margin: 2px 4px;
+  background: var(--rule);
+}

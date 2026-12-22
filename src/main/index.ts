@@ -1,5 +1,5 @@
 import { join } from 'node:path'
-import { app, BrowserWindow } from 'electron'
+import { app, BrowserWindow, dialog } from 'electron'
 import { registerFiles } from './files'
 
 function createWindow(): void {
@@ -21,6 +21,17 @@ function createWindow(): void {
   // The program works on local files only, so nothing may navigate away.
   window.webContents.setWindowOpenHandler(() => ({ action: 'deny' }))
   window.webContents.on('will-navigate', (event) => event.preventDefault())
+
+  window.webContents.on('will-prevent-unload', (event) => {
+    const choice = dialog.showMessageBoxSync(window, {
+      type: 'question',
+      message: 'The mapping is not saved. Close anyway?',
+      buttons: ['Close without saving', 'Cancel'],
+      defaultId: 1,
+      cancelId: 1,
+    })
+    if (choice === 0) event.preventDefault() // lets the window close
+  })
 
   const devServer = process.env.ELECTRON_RENDERER_URL
   if (!app.isPackaged && devServer) window.loadURL(devServer)

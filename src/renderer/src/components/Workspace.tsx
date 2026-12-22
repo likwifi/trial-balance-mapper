@@ -10,9 +10,11 @@ import { useEffect, useMemo, useState } from 'react'
 import { describeChecks } from '../../../core/checks'
 import { buildStatements } from '../../../core/statements'
 import { findTemplate, templates } from '../../../core/templates'
-import { currentMapping, useSession } from '../session'
+import { openMapping, saveMapping, saveReport } from '../files'
+import { currentMapping, hasUnsavedWork, useSession } from '../session'
 import { AccountList } from './AccountList'
 import { ChecksBar } from './ChecksBar'
+import { FileButton } from './FileButton'
 import { StatementPanel } from './StatementPanel'
 
 export function Workspace() {
@@ -39,7 +41,7 @@ export function Workspace() {
   )
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (!(event.ctrlKey || event.metaKey) || event.target instanceof HTMLInputElement) return
+      if (!(event.ctrlKey || event.metaKey) || isTextField(event.target)) return
       const key = event.key.toLowerCase()
       if (key === 'y' || (key === 'z' && event.shiftKey)) redo()
       else if (key === 'z') undo()
@@ -84,6 +86,17 @@ export function Workspace() {
         <button type="button" onClick={redo} disabled={!canRedo}>
           Redo
         </button>
+        <span className="divider" />
+        <FileButton label="Load mapping…" accept=".json" onFile={openMapping} />
+        <button type="button" onClick={saveMapping} disabled={Object.keys(mapping).length === 0}>
+          Save mapping…
+        </button>
+        <button type="button" className="primary" onClick={saveReport}>
+          Export to Excel…
+        </button>
+        <button type="button" onClick={closeUnlessUnsaved}>
+          Close
+        </button>
       </header>
       <ChecksBar checks={describeChecks(statements, trialBalance.skipped)} />
       <main className="workspace">
@@ -101,4 +114,15 @@ export function Workspace() {
       </DragOverlay>
     </DndContext>
   )
+}
+
+/** In a text field, undo belongs to the text. */
+function isTextField(target: EventTarget | null): boolean {
+  return target instanceof HTMLInputElement && target.type !== 'checkbox'
+}
+
+function closeUnlessUnsaved(): void {
+  const state = useSession.getState()
+  const question = 'The mapping is not saved. Close this trial balance anyway?'
+  if (!hasUnsavedWork(state) || window.confirm(question)) state.closeFile()
 }

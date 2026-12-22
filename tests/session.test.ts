@@ -11,6 +11,7 @@ const session = () => useSession.getState()
 const mapping = () => currentMapping(session())
 
 beforeEach(() => {
+  session().chooseTemplate('hgb')
   session().openFile('tb.csv', [{ name: 'tb.csv', rows }])
   session().confirmImport()
 })
@@ -115,10 +116,24 @@ test('knows whether there is unsaved work', () => {
   expect(hasUnsavedWork(session())).toBe(false)
   session().assign(['1800'], 'cash')
   expect(hasUnsavedWork(session())).toBe(true)
-  session().markSaved()
+  session().markSaved('hgb', mapping())
   expect(hasUnsavedWork(session())).toBe(false)
   session().undo()
   expect(hasUnsavedWork(session())).toBe(false) // nothing assigned, nothing to lose
+})
+
+test('work done while a file is being saved stays unsaved', () => {
+  session().assign(['1800'], 'cash')
+  const written = mapping()
+  session().assign(['4400'], 'revenue')
+  session().markSaved('hgb', written)
+  expect(hasUnsavedWork(session())).toBe(true)
+})
+
+test('unsaved work in another layout counts too', () => {
+  session().assign(['1800'], 'cash')
+  session().chooseTemplate('general')
+  expect(hasUnsavedWork(session())).toBe(true)
 })
 
 test('opening another file starts over', () => {

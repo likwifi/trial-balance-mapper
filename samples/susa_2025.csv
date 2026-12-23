@@ -1,0 +1,46 @@
+Summen- und Saldenliste;Musterfirma GmbH
+Zeitraum;01.01.2025 - 31.12.2025
+
+Konto;Bezeichnung;Soll;Haben
+0135;EDV-Software;4.200,00;
+0400;Technische Anlagen und Maschinen;86.500,00;
+0520;Pkw;31.200,00;
+0650;Büroeinrichtung;12.750,00;
+1140;Waren (Bestand);44.310,50;
+1200;Forderungen aus Lieferungen und Leistungen;67.482,19;
+1406;Abziehbare Vorsteuer 19 %;9.214,33;
+1600;Kasse;842,15;
+1800;Bank;18.870,03;
+1900;Aktive Rechnungsabgrenzung;1.800,00;
+2900;Gezeichnetes Kapital;;25.000,00
+2920;Kapitalrücklage;;15.000,00
+2970;Gewinnvortrag vor Verwendung;;38.914,27
+3020;Steuerrückstellungen;;8.500,00
+3070;Sonstige Rückstellungen;;11.200,00
+3150;Verbindlichkeiten gegenüber Kreditinstituten;;60.000,00
+3300;Verbindlichkeiten aus Lieferungen und Leistungen;;28.377,46
+3730;Verbindlichkeiten aus Lohn- und Kirchensteuer;;3.915,80
+3806;Umsatzsteuer 19 %;;17.628,90
+4300;Erlöse 7 % USt;;48.210,00
+4400;Erlöse 19 % USt;;542.380,40
+4830;Sonstige betriebliche Erträge;;3.150,00
+5400;Wareneingang 19 % Vorsteuer;198.640,75;
+5900;Fremdleistungen;22.400,00;
+6020;Gehälter;158.300,00;
+6110;Gesetzliche soziale Aufwendungen;32.415,60;
+6220;Abschreibungen auf Sachanlagen;24.800,00;
+6310;Miete;36.000,00;
+6400;Versicherungen;5.260,00;
+6500;Fahrzeugkosten;8.914,37;
+6600;Werbekosten;12.480,90;
+6805;Telefon;2.316,48;
+6815;Bürobedarf;1.873,64;
+6827;Abschluss- und Prüfungskosten;6.500,00;
+6855;Nebenkosten des Geldverkehrs;742,31;
+7110;Sonstige Zinserträge;;118,42
+7320;Zinsaufwendungen für langfristige Verbindlichkeiten;2.870,00;
+7600;Körperschaftsteuer;4.900,00;
+7610;Gewerbesteuer;5.150,00;
+7685;Kfz-Steuer;412,00;
+8100;Verrechnungskonto Lohn;1.250,00;
+Summe;;802.395,25;802.395,25

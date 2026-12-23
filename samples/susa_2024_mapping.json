@@ -1,0 +1,212 @@
+{
+  "format": "trial-balance-mapping",
+  "version": 1,
+  "template": "hgb",
+  "accounts": [
+    {
+      "number": "0135",
+      "name": "EDV-Software",
+      "line": "intangible"
+    },
+    {
+      "number": "0400",
+      "name": "Technische Anlagen und Maschinen",
+      "line": "tangible"
+    },
+    {
+      "number": "0520",
+      "name": "Lkw",
+      "line": "tangible"
+    },
+    {
+      "number": "0650",
+      "name": "Büroeinrichtung",
+      "line": "tangible"
+    },
+    {
+      "number": "1140",
+      "name": "Waren (Bestand)",
+      "line": "inventories"
+    },
+    {
+      "number": "1200",
+      "name": "Forderungen aus Lieferungen und Leistungen",
+      "line": "receivables"
+    },
+    {
+      "number": "1406",
+      "name": "Abziehbare Vorsteuer 19 %",
+      "line": "receivables"
+    },
+    {
+      "number": "1600",
+      "name": "Kasse",
+      "line": "cash"
+    },
+    {
+      "number": "1800",
+      "name": "Bank",
+      "line": "cash"
+    },
+    {
+      "number": "1900",
+      "name": "Aktive Rechnungsabgrenzung",
+      "line": "prepaid"
+    },
+    {
+      "number": "2900",
+      "name": "Gezeichnetes Kapital",
+      "line": "capital"
+    },
+    {
+      "number": "2920",
+      "name": "Kapitalrücklage",
+      "line": "capitalReserve"
+    },
+    {
+      "number": "2970",
+      "name": "Gewinnvortrag vor Verwendung",
+      "line": "broughtForward"
+    },
+    {
+      "number": "3020",
+      "name": "Steuerrückstellungen",
+      "line": "provisions"
+    },
+    {
+      "number": "3070",
+      "name": "Sonstige Rückstellungen",
+      "line": "provisions"
+    },
+    {
+      "number": "3150",
+      "name": "Verbindlichkeiten gegenüber Kreditinstituten",
+      "line": "liabilities"
+    },
+    {
+      "number": "3300",
+      "name": "Verbindlichkeiten aus Lieferungen und Leistungen",
+      "line": "liabilities"
+    },
+    {
+      "number": "3730",
+      "name": "Verbindlichkeiten aus Lohn- und Kirchensteuer",
+      "line": "liabilities"
+    },
+    {
+      "number": "3806",
+      "name": "Umsatzsteuer 19 %",
+      "line": "liabilities"
+    },
+    {
+      "number": "4300",
+      "name": "Erlöse 7 % USt",
+      "line": "revenue"
+    },
+    {
+      "number": "4400",
+      "name": "Erlöse 19 % USt",
+      "line": "revenue"
+    },
+    {
+      "number": "4830",
+      "name": "Sonstige betriebliche Erträge",
+      "line": "otherIncome"
+    },
+    {
+      "number": "5400",
+      "name": "Wareneingang 19 % Vorsteuer",
+      "line": "materials"
+    },
+    {
+      "number": "5900",
+      "name": "Fremdleistungen",
+      "line": "materials"
+    },
+    {
+      "number": "6020",
+      "name": "Gehälter",
+      "line": "staff"
+    },
+    {
+      "number": "6110",
+      "name": "Gesetzliche soziale Aufwendungen",
+      "line": "staff"
+    },
+    {
+      "number": "6220",
+      "name": "Abschreibungen auf Sachanlagen",
+      "line": "depreciation"
+    },
+    {
+      "number": "6310",
+      "name": "Miete",
+      "line": "otherExpenses"
+    },
+    {
+      "number": "6400",
+      "name": "Versicherungen",
+      "line": "otherExpenses"
+    },
+    {
+      "number": "6500",
+      "name": "Fahrzeugkosten",
+      "line": "otherExpenses"
+    },
+    {
+      "number": "6600",
+      "name": "Werbekosten",
+      "line": "otherExpenses"
+    },
+    {
+      "number": "6805",
+      "name": "Telefon",
+      "line": "otherExpenses"
+    },
+    {
+      "number": "6815",
+      "name": "Bürobedarf",
+      "line": "otherExpenses"
+    },
+    {
+      "number": "6827",
+      "name": "Abschluss- und Prüfungskosten",
+      "line": "otherExpenses"
+    },
+    {
+      "number": "6855",
+      "name": "Nebenkosten des Geldverkehrs",
+      "line": "otherExpenses"
+    },
+    {
+      "number": "7110",
+      "name": "Sonstige Zinserträge",
+      "line": "interestIncome"
+    },
+    {
+      "number": "7320",
+      "name": "Zinsaufwendungen für langfristige Verbindlichkeiten",
+      "line": "interestExpense"
+    },
+    {
+      "number": "7600",
+      "name": "Körperschaftsteuer",
+      "line": "incomeTax"
+    },
+    {
+      "number": "7610",
+      "name": "Gewerbesteuer",
+      "line": "incomeTax"
+    },
+    {
+      "number": "7685",
+      "name": "Kfz-Steuer",
+      "line": "otherTaxes"
+    },
+    {
+      "number": "6640",
+      "name": "Bewirtungskosten",
+      "line": "otherExpenses"
+    }
+  ]
+}

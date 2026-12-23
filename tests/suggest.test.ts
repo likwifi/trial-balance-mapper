@@ -88,6 +88,10 @@ describe('suggestions', () => {
     ['Insurance', 'otherExpenses'],
     ['Cost of goods sold', 'costOfSales'],
     ['Sales', 'revenue'],
+    ['Office equipment', 'tangible'],
+    ['Office supplies', 'otherExpenses'],
+    ['Current account at bank', 'cash'],
+    ['Plant and machinery', 'tangible'],
   ])('%s goes to %s', (name, line) => {
     expect(suggestLines(general, null, [account('1', name)])).toEqual({ '1': line })
   })

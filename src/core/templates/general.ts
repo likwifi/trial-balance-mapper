@@ -67,7 +67,7 @@ export const general: Template = {
     [/accrued|accrual|deferred (income|revenue)/i, 'otherLiabilities'],
     [/interest (income|received|earned)/i, 'financeIncome'],
     [/interest/i, 'financeCosts'],
-    [/(vat|tax|gst|paye).*(payable|liability|owed)/i, 'taxPayable'],
+    [/\b(vat|tax|gst|paye)\b.*(payable|liability|owed)/i, 'taxPayable'],
     [/(income|corporation|corporate) tax/i, 'incomeTax'],
     [/receivable|trade debtors/i, 'tradeReceivables'],
     [/payable|trade creditors/i, 'tradePayables'],
@@ -76,7 +76,7 @@ export const general: Template = {
     [/cost of (goods|sales)|purchases/i, 'costOfSales'],
     [/wage|salar|payroll|pension|staff/i, 'staff'],
     [
-      /(bank|card) (charge|fee)|rent\b|insurance|office|travel|marketing|advertising/i,
+      /(bank|card) (charge|fee)|\brent\b|insurance|office (supplies|expense|cost)|travel|marketing|advertising/i,
       'otherExpenses',
     ],
     [/audit|legal|professional|telephone|utilities|electricity|repairs|postage/i, 'otherExpenses'],
@@ -88,7 +88,7 @@ export const general: Template = {
     [/\b(cash|bank)\b/i, 'cash'],
     [/inventor|^stock\b/i, 'inventories'],
     [/software|goodwill|patent|licen[cs]e/i, 'intangible'],
-    [/equipment|machinery|vehicle|land|building|furniture|fixtures/i, 'tangible'],
+    [/equipment|machinery|vehicle|\bland\b|building|furniture|fixtures/i, 'tangible'],
     [/investment/i, 'financial'],
   ],
 }

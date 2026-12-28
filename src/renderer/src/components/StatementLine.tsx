@@ -4,6 +4,7 @@ import { formatBalance } from '../../../core/formatBalance'
 import { formatCents } from '../../../core/money'
 import type { Statements } from '../../../core/statements'
 import type { Line } from '../../../core/templates'
+import { breakNicely } from '../label'
 import { useSession } from '../session'
 
 interface Props {
@@ -31,7 +32,7 @@ export function StatementLine({ line, statements, strong = false }: Props) {
           disabled={count === 0}
           onClick={() => setOpen(!open)}
         >
-          {line.label}
+          {breakNicely(line.label)}
           {count > 0 && <span className="count">{count}</span>}
           {statements.unusual.includes(line.id) && (
             <span className="unusual">

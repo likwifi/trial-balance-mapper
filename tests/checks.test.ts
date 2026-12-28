@@ -31,7 +31,7 @@ describe('what is still open', () => {
   test('accounts without a line are not hidden by a balance of zero', () => {
     const result = describeChecks(statements({}, 1), [])
     expect(result.done).toBe(false)
-    expect(result.headline).toBe('The balance sheet balances, but it is not complete.')
+    expect(result.headline).toBe('The statements are not finished yet.')
     expect(result.reasons).toEqual(['1 account has no line yet (0.00).'])
   })
 

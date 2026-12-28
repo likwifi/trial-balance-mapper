@@ -32,7 +32,7 @@ export function describeChecks(statements: Statements, skipped: SkippedRow[]): C
     const amount = formatCents(Math.abs(difference.total))
     headline = `Assets and equity and liabilities differ by ${amount}.`
   } else if (reasons.length > 0) {
-    headline = 'The balance sheet balances, but it is not complete.'
+    headline = 'The statements are not finished yet.'
   }
   return { done: reasons.length === 0, headline, reasons }
 }

@@ -4,8 +4,8 @@ import { registerFiles } from './files'
 
 function createWindow(): void {
   const window = new BrowserWindow({
-    width: 1280,
-    height: 820,
+    width: 1400,
+    height: 880,
     minWidth: 960,
     minHeight: 600,
     show: false,

@@ -99,3 +99,17 @@ test('the window can reach nothing but the four file functions', async ({ page }
     bridge: ['readMapping', 'readTrialBalance', 'saveMapping', 'saveReport'],
   })
 })
+
+test('everything fits into the smallest window', async ({ app, page }) => {
+  await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0]?.setSize(960, 600))
+  await openSample(page, 'susa_2025.csv')
+  await page.getByRole('button', { name: /^Accept/ }).click()
+  await page.getByRole('checkbox', { name: 'Select 8100' }).check()
+  await page.getByRole('button', { name: /^II. Sachanlagen/ }).click()
+
+  const close = await page.getByRole('button', { name: 'Close' }).boundingBox()
+  expect((close?.x ?? 999) + (close?.width ?? 0)).toBeLessThanOrEqual(960)
+  // Squeezed text would become a tall column of single letters.
+  const name = await page.getByText('Technische Anlagen und Maschinen').boundingBox()
+  expect(name?.height).toBeLessThan(50)
+})

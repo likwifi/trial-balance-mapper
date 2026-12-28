@@ -18,7 +18,6 @@
     14px / 1.45 "Inter Variable",
     system-ui,
     sans-serif;
-  font-feature-settings: "tnum";
   color: var(--ink);
   background: var(--back);
 }
@@ -81,8 +80,7 @@ input:not([type="checkbox"]) {
   background: var(--panel);
 }
 
-button:hover:not(:disabled),
-select:hover {
+:where(button:not(:disabled), select):hover {
   border-color: var(--muted);
 }
 
@@ -117,6 +115,11 @@ input[type="checkbox"] {
 
 .muted {
   color: var(--muted);
+}
+
+.amount,
+.number {
+  font-variant-numeric: tabular-nums;
 }
 
 .amount {
@@ -204,7 +207,7 @@ input[type="checkbox"] {
   font-weight: 550;
 }
 
-.import select {
+.import :is(select, input) {
   width: 100%;
   font-weight: 400;
 }
@@ -285,6 +288,7 @@ input[type="checkbox"] {
 
 .toolbar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
   padding: 10px 16px;
@@ -293,7 +297,7 @@ input[type="checkbox"] {
 }
 
 .toolbar h1 {
-  margin-right: auto;
+  flex: 1 1 160px;
   overflow: hidden;
   font-size: 16px;
   text-overflow: ellipsis;
@@ -313,7 +317,7 @@ input[type="checkbox"] {
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: minmax(320px, 380px) 1fr;
+  grid-template-columns: clamp(320px, 30%, 420px) 1fr;
 }
 
 .accounts {
@@ -393,7 +397,7 @@ input[type="checkbox"] {
 .statements {
   min-width: 0;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
   gap: 16px;
   align-items: start;
   padding: 16px;
@@ -428,6 +432,18 @@ input[type="checkbox"] {
 .row > :first-child {
   flex: 1;
   min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.row > .amount {
+  min-width: 11ch;
+}
+
+/* As tall as the text, so that rows stay in place when it appears. */
+.row > button.plain {
+  min-height: 0;
+  padding: 0 6px;
+  border: 0;
 }
 
 .row.group,

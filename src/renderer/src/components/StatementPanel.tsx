@@ -2,6 +2,7 @@ import type { Cents } from '../../../core/money'
 import { formatCents } from '../../../core/money'
 import type { Statements } from '../../../core/statements'
 import type { Group, Template } from '../../../core/templates'
+import { breakNicely } from '../label'
 import { StatementLine } from './StatementLine'
 
 interface Props {
@@ -60,7 +61,7 @@ function GroupRows({ group, template, statements }: GroupProps) {
   return (
     <>
       <div className="row group">
-        <span>{group.label}</span>
+        <span>{breakNicely(group.label)}</span>
         <span className="amount">{formatCents(statements.groups[group.id] ?? 0)}</span>
       </div>
       {group.lines.map((line) => (
@@ -68,7 +69,7 @@ function GroupRows({ group, template, statements }: GroupProps) {
       ))}
       {group.id === template.profitGroup && (
         <div className="row calculated" title={`Taken from: ${template.titles.income}`}>
-          <span>{template.profitLabel}</span>
+          <span>{breakNicely(template.profitLabel)}</span>
           <span className="amount">{formatCents(statements.profit)}</span>
         </div>
       )}
@@ -79,7 +80,7 @@ function GroupRows({ group, template, statements }: GroupProps) {
 function Total({ label, amount, final = true }: { label: string; amount: Cents; final?: boolean }) {
   return (
     <div className={final ? 'row total final' : 'row total'}>
-      <span>{label}</span>
+      <span>{breakNicely(label)}</span>
       <span className="amount">{formatCents(amount)}</span>
     </div>
   )

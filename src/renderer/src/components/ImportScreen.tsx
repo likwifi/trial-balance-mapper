@@ -184,12 +184,10 @@ function Preview({ rows, columns, result }: PreviewProps) {
       <table>
         <tbody>
           {rows.slice(0, PREVIEW_ROWS).map((row, index) => (
-            // biome-ignore lint/suspicious/noArrayIndexKey: the position is the row's identity
             <tr key={index} className={rowClass(index)} title={skipped.get(index + 1)?.reason}>
               <th scope="row">{index + 1}</th>
               {Array.from({ length: width }, (_, column) => (
                 <td
-                  // biome-ignore lint/suspicious/noArrayIndexKey: the position is the column's identity
                   key={column}
                   className={[used.includes(column) && 'used', amounts.includes(column) && 'amount']
                     .filter(Boolean)

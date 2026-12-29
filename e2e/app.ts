@@ -25,7 +25,12 @@ export const test = base.extend<Fixtures>({
     await rm(folder, { recursive: true, force: true, maxRetries: 5 })
   },
   app: async ({ folder }, use) => {
-    const app = await electron.launch({ args: ['.', `--user-data-dir=${join(folder, 'profile')}`] })
+    // PROGRAM points to a packaged program. Without it, the last build is tested.
+    const program = process.env.PROGRAM
+    const profile = `--user-data-dir=${join(folder, 'profile')}`
+    const app = await electron.launch(
+      program ? { executablePath: program, args: [profile] } : { args: ['.', profile] },
+    )
     await use(app)
     await answerCloseQuestion(app, 'close')
     await app.close()

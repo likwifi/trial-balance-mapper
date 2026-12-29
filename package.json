@@ -17,7 +17,8 @@
     "lint": "biome check .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "e2e": "electron-vite build && playwright test"
+    "e2e": "electron-vite build && playwright test",
+    "package": "electron-vite build && electron-builder"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.12",

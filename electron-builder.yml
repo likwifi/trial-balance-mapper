@@ -1,0 +1,23 @@
+appId: io.github.minasaslanyan.trial-balance-mapper
+productName: Trial Balance Mapper
+directories:
+  buildResources: build
+files:
+  - out
+  - package.json
+npmRebuild: false
+publish: null
+electronFuses:
+  resetAdHocDarwinSignature: true
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+win:
+  target: portable
+portable:
+  artifactName: TrialBalanceMapper.exe
+mac:
+  target: dmg
+  category: public.app-category.finance
+linux:
+  target: AppImage
+  category: Office

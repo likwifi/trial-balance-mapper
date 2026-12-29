@@ -1,10 +1,16 @@
-import { mkdtemp, readdir, readFile, writeFile } from 'node:fs/promises'
+import { mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { expect, test } from 'vitest'
+import { afterEach, beforeEach, expect, test } from 'vitest'
 import { FileProblem } from '../src/main/problem'
 import { replaceFile } from '../src/main/replaceFile'
 import { toReply } from '../src/main/reply'
+
+let folder: string
+beforeEach(async () => {
+  folder = await mkdtemp(join(tmpdir(), 'mapper-'))
+})
+afterEach(() => rm(folder, { recursive: true, force: true }))
 
 test('passes a result on', async () => {
   expect(await toReply(async () => 5)).toEqual({ ok: true, value: 5 })
@@ -25,7 +31,6 @@ test('explains a file that is open in another program', async () => {
 })
 
 test('replaces a file and leaves nothing else behind', async () => {
-  const folder = await mkdtemp(join(tmpdir(), 'mapper-'))
   const path = join(folder, 'report.xlsx')
   await writeFile(path, 'old')
   await replaceFile(path, 'new')
@@ -34,7 +39,6 @@ test('replaces a file and leaves nothing else behind', async () => {
 })
 
 test('cleans up when a file cannot be replaced', async () => {
-  const folder = await mkdtemp(join(tmpdir(), 'mapper-'))
   await expect(replaceFile(join(folder, 'missing', 'report.xlsx'), 'new')).rejects.toThrow()
   expect(await readdir(folder)).toEqual([])
 })

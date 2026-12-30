@@ -18,7 +18,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "e2e": "electron-vite build && playwright test",
-    "package": "electron-vite build && electron-builder"
+    "package": "electron-vite build && electron-builder",
+    "postinstall": "install-electron"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.12",

@@ -40,3 +40,11 @@ test('leaves unknown columns for the user to choose', () => {
   ])
   expect(choice).toMatchObject({ headerRow: 0, account: null, amounts: 'balance', balance: null })
 })
+
+test('is not misled by a wordy line above the header', () => {
+  const choice = guessColumns([
+    ['Musterfirma GmbH', 'Berlin', 'Mandant 1001', 'EUR'],
+    ['Konto', 'Name', 'Soll', 'Haben'],
+  ])
+  expect(choice).toMatchObject({ headerRow: 1, account: 0, debit: 2, credit: 3 })
+})
